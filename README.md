@@ -1,22 +1,21 @@
-# LensRent - Camera Rental Management System 📷
+# LensRent - Sistem Manajemen Penyewaan Kamera 📷
 
-LensRent is a modern, full-featured web application built with Laravel that streamlines the process of renting cameras and gear. It is designed with a striking high-contrast "Black and White" (neo-brutalist) UI aesthetic and integrates an **AI-powered camera assistant** for intelligent category insights.
+LensRent adalah aplikasi web berbasis Laravel untuk mengelola penyewaan kamera dan peralatannya. Aplikasi ini menyediakan alur pemesanan, verifikasi pembayaran, hingga pengembalian kamera, serta **AI assistant** untuk memberikan insight kategori kamera.
 
-## ✨ Key Features
+## ✨ Fitur Utama
 
-- **Role-Based Access Control (RBAC):** Secured with Laravel Gates. Two distinct user roles:
-  - **Admin:** Manages camera inventory, categories, verifies customer payments, tracks rental statuses, and processes returns.
-  - **Customer:** Browses the camera catalog, makes reservations, views rental history, and uploads payment proofs.
-- **Complete Inventory Management:** Full CRUD (Create, Read, Update, Delete) functionality for both Camera Categories and individual Camera units.
-- **Camera Detail Page:** Authenticated users can view a dedicated detail page for each camera, showing full specifications, status, and pricing.
-- **AI-Powered Category Insight:** Each camera detail page features an AI-generated explanation of the camera's category—covering pros, cons, and ideal use cases—powered by the `CameraAgent` using the `laravel/ai` SDK with Gemini.
-- **Robust Rental Workflow:**
-  - Customers select rental duration, and the system automatically calculates the total fee.
-  - Integration with a payment proof upload system.
-  - Admins can approve or reject payments. Rejections automatically update the rental status and free up the camera for others.
-- **Automated Late Fines:** When processing a return, the system automatically detects if it's past the due date and calculates appropriate late fees based on the camera's daily rate.
-- **User Profile Management:** Authenticated users can update their display name and change their password. Protected by the `update-profile` Gate.
-- **Striking Aesthetic:** A fully responsive, modern neo-brutalist UI built with Tailwind CSS, featuring bold typography, heavy borders, and high-contrast interactions.
+- **Role-Based Access Control (RBAC):** Menggunakan Laravel Gates dengan tiga peran:
+   - **Admin:** Kelola kategori dan kamera, memantau semua transaksi, memverifikasi pembayaran, dan memproses pengembalian.
+   - **Staff:** Memantau transaksi, memverifikasi pembayaran, dan memproses pengembalian.
+   - **Customer:** Melihat katalog kamera, booking sewa, melihat histori, dan upload bukti pembayaran.
+- **Manajemen Inventori:** CRUD kategori kamera dan data kamera.
+- **Detail Kamera + Insight AI:** Halaman detail kamera menampilkan informasi lengkap dan ringkasan kategori dari `CameraAgent` menggunakan `laravel/ai` + Gemini.
+- **Alur Penyewaan Lengkap:**
+   - Customer memilih tanggal sewa, sistem menghitung total biaya otomatis.
+   - Upload bukti pembayaran untuk verifikasi.
+   - Verifikasi pembayaran dapat disetujui atau ditolak; penolakan mengembalikan status kamera menjadi tersedia.
+- **Denda Keterlambatan:** Saat pengembalian, sistem menghitung denda otomatis berdasarkan tarif harian.
+- **Dashboard Terpisah:** Dashboard admin, staff, dan customer sesuai peran.
 
 ## 🛠️ Technology Stack
 
@@ -24,7 +23,7 @@ LensRent is a modern, full-featured web application built with Laravel that stre
 - **Frontend:** Blade Templating, Tailwind CSS
 - **Database:** MySQL
 - **AI:** Laravel AI SDK (`laravel/ai`) with Gemini provider
-- **Authorization:** Laravel Gates (`admin`, `update-profile`)
+- **Authorization:** Laravel Gates (`admin`, `manage-items`, `manage-admin-dashboard`, `staff-dashboard`, `manage-payments`, `customer-actions`)
 
 ## 🚀 Getting Started
 
@@ -43,7 +42,7 @@ Follow these instructions to set up the project locally on your machine.
 1. **Clone the repository:**
    ```bash
    git clone <repository-url>
-   cd Kel6_PrakWebUAS
+   cd LensRent
    ```
 
 2. **Install PHP dependencies:**
@@ -95,14 +94,14 @@ Follow these instructions to set up the project locally on your machine.
 9. **Access the App:**
    Open your browser and navigate to `http://localhost:8000`.
 
-## 🤖 AI Agent — CameraAgent (Optic)
+## 🤖 AI Agent — CameraAgent
 
-The application includes a custom AI agent called **CameraAgent** located at `app/Ai/Agents/CameraAgent.php`. This agent acts as "Optic", a professional camera specialist.
+The application includes a custom AI agent called **CameraAgent** located at `app/Ai/Agents/CameraAgent.php`.
 
 ### How It Works
-1. When a user opens a camera detail page (`/cameras/{id}`), the controller calls the `CameraAgent`.
-2. The agent is prompted with the camera's category name and asked to explain it.
-3. The AI response (markdown) is rendered directly on the detail page under the **"Optic's Category Insight"** section.
+1. Saat user membuka halaman detail kamera (`/cameras/{id}`), controller memanggil `CameraAgent`.
+2. Agent menerima nama kategori kamera dan menjelaskan kelebihan, kekurangan, serta use case terbaik.
+3. Respon AI ditampilkan pada halaman detail kamera.
 
 ### Configuration
 The agent uses the **Gemini** provider via `Lab::Gemini`. Ensure your `.env` has a valid `GEMINI_API_KEY`.
@@ -110,8 +109,9 @@ The agent uses the **Gemini** provider via `Lab::Gemini`. Ensure your `.env` has
 ## 👥 Default Accounts
 
 If database seeders were used, you can log in with:
-- **Admin:** (Check `DatabaseSeeder.php` for credentials, typically `admin@example.com` or similar)
-- **Customer:** (Check `DatabaseSeeder.php` for credentials)
+- **Admin:** `admin@mail.com` / `112233`
+- **Staff:** `pegawai@mail.com` / `112233`
+- **Customer:** `budi@mail.com` / `112233`
 
 ## 📄 License
 
